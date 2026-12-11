@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathSolve — веб-сервіс для розв’язання математичних задач</title>
+<meta name="description" content="Курсова робота КПІ, ІП-41: веб-сервіс MathSolve для символьних і числових математичних обчислень з покроковим розв’язанням і графіками.">
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1f23; --muted: #5d636e; --line: #e3e3df;
+    --accent: #1f5fbf; --accent-soft: #e8f0fb; --code: #f1f1ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15171a; --surface: #1d2024; --text: #e8e9eb; --muted: #a1a7b0; --line: #2e3238;
+            --accent: #7fb0ff; --accent-soft: #1f2a3a; --code: #24282d; }
+    img.diagram { background: #fff; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.top { border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
+  header.top .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
+  header.top strong { font-size: 18px; }
+  header.top nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; }
+  header.top nav a { color: var(--muted); text-decoration: none; }
+  header.top nav a:hover { color: var(--text); }
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: clamp(30px, 4.5vw, 46px); line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.01em; }
+  .hero p.lead { font-size: 20px; color: var(--muted); max-width: 760px; margin: 0 0 28px; }
+  .meta { font-size: 15px; color: var(--muted); margin-bottom: 28px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px;
+         border: 1px solid var(--accent); }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.ghost { color: var(--accent); background: transparent; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #10151c; } }
+  .hero-shot { margin-top: 40px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 8px 30px rgba(0,0,0,.08); }
+  .hero-shot img { display: block; width: 100%; height: auto; }
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; margin: 0 0 8px; }
+  h3 { font-size: 19px; margin: 0 0 6px; }
+  p.sub { color: var(--muted); margin: 0 0 28px; max-width: 760px; }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .stats { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .stat b { display: block; font-size: 28px; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 14.5px; }
+  .gallery { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  figure a { display: block; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { padding: 10px 14px; font-size: 14.5px; color: var(--muted); border-top: 1px solid var(--line); }
+  .diagrams figure img { aspect-ratio: 4 / 3; object-fit: contain; background: #fff; padding: 8px; }
+  pre { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto;
+        font: 14.5px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; margin: 0 0 14px; }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .92em; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 15.5px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; background: var(--accent-soft); }
+  tr:last-child td { border-bottom: 0; }
+  ol.steps { padding-left: 22px; margin: 0 0 18px; } ol.steps li { margin-bottom: 8px; }
+  footer { padding: 36px 0 60px; color: var(--muted); font-size: 14.5px; border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { header.top nav { display: none; } .hero { padding-top: 40px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <strong>MathSolve</strong>
+    <nav>
+      <a href="#features">Можливості</a>
+      <a href="#screens">Інтерфейс</a>
+      <a href="#architecture">Архітектура</a>
+      <a href="#quality">Якість</a>
+      <a href="#run">Запуск</a>
+      <a href="#docs">Документи</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <h1>Веб-сервіс для розв’язання математичних задач</h1>
+    <p class="lead">MathSolve розв’язує символьні та числові задачі просто в браузері: рівняння і системи, похідні, інтеграли, задачу Коші, пошук коренів і лінійне програмування. Кожен результат має покрокове пояснення та інтерактивний графік.</p>
+    <p class="meta">Курсова робота · КПІ ім. Ігоря Сікорського, група ІП-41 · Софія Мальцева · Київ, 2026</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/Weruu/mathsolve">Вихідний код на GitHub</a>
+      <a class="btn ghost" href="#docs">Документи курсової</a>
+    </div>
+    <div class="hero-shot">
+      <a href="screenshots/07_result_integral_steps_plot_a.png"><img src="screenshots/07_result_integral_steps_plot_a.png" alt="Результат інтегрування з покроковим розв’язанням і графіком" loading="eager"></a>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Можливості</h2>
+      <p class="sub">Вираз вводиться в синтаксисі Python/SymPy або LaTeX. Сервіс перевіряє його під час набору, показує позицію помилки й попередній перегляд формули та рекомендує тип і метод розв’язання.</p>
+      <div class="grid">
+        <div class="card"><h3>Символьні обчислення</h3><p>Рівняння та системи, похідні, невизначені інтеграли з кроками інтегрування, спрощення, розкладання на множники (SymPy).</p></div>
+        <div class="card"><h3>Метод Рунге–Кутти</h3><p>Задача Коші класичним методом 4-го порядку з оцінкою похибки за правилом Рунге.</p></div>
+        <div class="card"><h3>Метод Ньютона</h3><p>Пошук кореня з аналітичною похідною, критерій зупинки |xₖ₊₁ − xₖ| &lt; 10⁻¹⁰.</p></div>
+        <div class="card"><h3>Симплекс-метод</h3><p>Двофазний метод із правилом Бленда в точній дробовій арифметиці та графіком допустимої області.</p></div>
+        <div class="card"><h3>Покроково і наочно</h3><p>Результат у LaTeX (MathJax), кроки розв’язання та інтерактивні графіки Plotly.js.</p></div>
+        <div class="card"><h3>Історія та безпека</h3><p>Особиста історія обчислень, JWT у HttpOnly cookie з CSRF-захистом, bcrypt, HTTPS із HSTS і CSP.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2>Інтерфейс</h2>
+      <p class="sub">Знімки екрана розгорнутого сервісу в браузері. Натисніть на зображення, щоб відкрити його в повному розмірі.</p>
+      <div class="gallery">
+        <figure><a href="screenshots/05_solve_latex_preview.png"><img src="screenshots/05_solve_latex_preview.png" alt="" loading="lazy"></a><figcaption>Введення LaTeX, попередній перегляд і рекомендація методу</figcaption></figure>
+        <figure><a href="screenshots/06_solve_error_highlight.png"><img src="screenshots/06_solve_error_highlight.png" alt="" loading="lazy"></a><figcaption>Підсвічування синтаксичної помилки з позицією</figcaption></figure>
+        <figure><a href="screenshots/08_result_equation_a.png"><img src="screenshots/08_result_equation_a.png" alt="" loading="lazy"></a><figcaption>Розв’язання квадратного рівняння з графіком</figcaption></figure>
+        <figure><a href="screenshots/10_result_simplex_a.png"><img src="screenshots/10_result_simplex_a.png" alt="" loading="lazy"></a><figcaption>Симплекс-метод: оптимальний план і допустима область</figcaption></figure>
+        <figure><a href="screenshots/11_result_ode_rk4_b.png"><img src="screenshots/11_result_ode_rk4_b.png" alt="" loading="lazy"></a><figcaption>Задача Коші методом Рунге–Кутти 4-го порядку</figcaption></figure>
+        <figure><a href="screenshots/12_result_newton_a.png"><img src="screenshots/12_result_newton_a.png" alt="" loading="lazy"></a><figcaption>Корінь рівняння cos x = x методом Ньютона</figcaption></figure>
+        <figure><a href="screenshots/13_history.png"><img src="screenshots/13_history.png" alt="" loading="lazy"></a><figcaption>Історія обчислень користувача</figcaption></figure>
+        <figure><a href="screenshots/01_home.png"><img src="screenshots/01_home.png" alt="" loading="lazy"></a><figcaption>Головна сторінка</figcaption></figure>
+        <figure><a href="screenshots/17_compute_unavailable.png"><img src="screenshots/17_compute_unavailable.png" alt="" loading="lazy"></a><figcaption>Повідомлення під час перевантаження сервісу</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="wrap">
+      <h2>Архітектура</h2>
+      <p class="sub">Мікросервісна система в Docker Compose: nginx завершує TLS і балансує запити, веб-застосунок на Flask обслуговує сторінки та REST API, обчислювальний мікросервіс масштабується репліками й виконує кожну задачу в ізольованому процесі з лімітами часу та пам’яті. Дані зберігаються в PostgreSQL 15 у внутрішній мережі.</p>
+      <div class="gallery diagrams">
+        <figure><a href="diagrams/png/c4_context.png"><img class="diagram" src="diagrams/png/c4_context.png" alt="" loading="lazy"></a><figcaption>C4, рівень 1: контекст системи</figcaption></figure>
+        <figure><a href="diagrams/png/c4_container.png"><img class="diagram" src="diagrams/png/c4_container.png" alt="" loading="lazy"></a><figcaption>C4, рівень 2: контейнери</figcaption></figure>
+        <figure><a href="diagrams/png/sequence_solve.png"><img class="diagram" src="diagrams/png/sequence_solve.png" alt="" loading="lazy"></a><figcaption>Послідовність обробки запиту на розв’язання</figcaption></figure>
+        <figure><a href="diagrams/png/deployment.png"><img class="diagram" src="diagrams/png/deployment.png" alt="" loading="lazy"></a><figcaption>Діаграма розгортання</figcaption></figure>
+        <figure><a href="diagrams/png/use_case.png"><img class="diagram" src="diagrams/png/use_case.png" alt="" loading="lazy"></a><figcaption>Варіанти використання</figcaption></figure>
+        <figure><a href="diagrams/png/er.png"><img class="diagram" src="diagrams/png/er.png" alt="" loading="lazy"></a><figcaption>ER-діаграма бази даних</figcaption></figure>
+      </div>
+      <p style="margin-top:22px"><a href="https://github.com/Weruu/mathsolve/tree/main/docs/diagrams/png">Усі діаграми (класи, пакети, схеми алгоритмів)</a></p>
+    </div>
+  </section>
+
+  <section id="quality">
+    <div class="wrap">
+      <h2>Якість і тестування</h2>
+      <p class="sub">Модульні тести pytest, наскрізна перевірка розгорнутого стеку через HTTPS і навантажувальне тестування на 100 віртуальних користувачів.</p>
+      <div class="stats">
+        <div class="stat"><b>142</b><span>автоматизовані тести</span></div>
+        <div class="stat"><b>86 %</b><span>покриття коду</span></div>
+        <div class="stat"><b>46 / 46</b><span>наскрізних перевірок</span></div>
+        <div class="stat"><b>A</b><span>середня цикломатична складність (4,97)</span></div>
+      </div>
+      <div class="gallery" style="margin-top:24px">
+        <figure><a href="screenshots/18_pytest_run.png"><img src="screenshots/18_pytest_run.png" alt="" loading="lazy"></a><figcaption>Запуск тестів із вимірюванням покриття</figcaption></figure>
+        <figure><a href="screenshots/21_load_test.png"><img src="screenshots/21_load_test.png" alt="" loading="lazy"></a><figcaption>Навантажувальне тестування</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="run">
+    <div class="wrap">
+      <h2>Запуск</h2>
+      <p class="sub">Потрібні Docker Engine 24+ і Docker Compose v2 (на Windows — Docker Desktop із WSL 2).</p>
+      <ol class="steps">
+        <li>Отримати код:<pre>git clone https://github.com/Weruu/mathsolve.git
+cd mathsolve</pre></li>
+        <li>Створити <code>.env</code> на основі <code>.env.example</code> і задати випадкові <code>SECRET_KEY</code>, <code>JWT_SECRET_KEY</code> (не менше 32 символів) та <code>POSTGRES_PASSWORD</code>.</li>
+        <li>Згенерувати сертифікат для локального запуску:<pre>openssl req -x509 -nodes -newkey rsa:2048 -days 365 -subj "/CN=localhost" -keyout nginx/certs/server.key -out nginx/certs/server.crt</pre></li>
+        <li>Запустити й за потреби масштабувати обчислювальний сервіс:<pre>docker compose up -d --build
+docker compose up -d --scale compute=4</pre></li>
+        <li>Відкрити <code>https://localhost</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="docs">
+    <div class="wrap">
+      <h2>Документи курсової роботи</h2>
+      <p class="sub">Документи у форматі Word, оформлені за шаблонами кафедри.</p>
+      <table>
+        <tr><th>Документ</th><th>Шифр</th></tr>
+        <tr><td><a href="kr/Титул_завдання_анотація_КР_Мальцева_ІП-41.docx">Титульний аркуш, завдання, анотація</a></td><td>—</td></tr>
+        <tr><td><a href="kr/Технічне_завдання_КР_Мальцева_ІП-41.docx">Технічне завдання</a></td><td>КПІ.ІП-41.045440.01.91</td></tr>
+        <tr><td><a href="kr/Пояснювальна_записка_КР_Мальцева_ІП-41.docx">Пояснювальна записка</a></td><td>КПІ.ІП-41.045440.02.81</td></tr>
+        <tr><td><a href="kr/Текст_програми_КР_Мальцева_ІП-41.docx">Текст програми</a></td><td>КПІ.ІП-41.045440.03.12</td></tr>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">MathSolve · курсова робота, КПІ ім. Ігоря Сікорського, 2026 · <a href="https://github.com/Weruu/mathsolve">github.com/Weruu/mathsolve</a></div>
+</footer>
+</body>
+</html>
