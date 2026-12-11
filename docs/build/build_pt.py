@@ -21,7 +21,7 @@ from kr_lib import set_paragraph_text
 TEMPLATE = Path(os.environ.get("KR_TEMPLATES", Path.home() / "Downloads")) / "КР_шаблон_ч3_ТекстПрограми_2025.docx"
 OUT = F.ROOT.parent / "Текст_програми_КР_Мальцева_ІП-41.docx"
 REPO_NOTE = (f"Повний текст програмного коду розміщено в репозиторії GitHub: {F.REPO_URL}. "
-             f"Опис проєкту зі знімками екрана та документацією: {F.PAGES_URL}")
+             f"Браузерна версія сервісу, опублікована на GitHub Pages: {F.PAGES_URL}")
 
 FILES = [
     ("compute/safe_parser.py", "Безпечний розбір математичного виразу за білим списком вузлів AST (F2, UC-5)"),
@@ -65,6 +65,11 @@ FILES = [
     ("tests/test_web_api.py", "Тести веб-застосунку та REST API"),
     ("loadtest/load_test.py", "Навантажувальне тестування"),
     ("loadtest/smoke_check.py", "Наскрізна перевірка розгорнутого сервісу через HTTPS"),
+    ("pages/bridge.py", "Браузерна версія (GitHub Pages): міст між JavaScript і обчислювальним ядром у Pyodide"),
+    ("pages/pyworker.js", "Браузерна версія: Web Worker, що завантажує Pyodide, SymPy, NumPy і модулі compute/"),
+    ("pages/static-api.js", "Браузерна версія: заміна REST API /api/v1, ліміт часу, історія в localStorage"),
+    ("pages/history-page.js", "Браузерна версія: сторінка історії обчислень"),
+    ("pages/build_pages.py", "Збирання браузерної версії в каталог docs/ для GitHub Pages"),
 ]
 
 

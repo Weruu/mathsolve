@@ -156,8 +156,8 @@ def build(d, refs):
     # ------------------------------------------------------------ 3.3
     d.h2("Конструювання програмного забезпечення")
     d.h3("Структура проєкту")
-    d.p(f"Вихідний код розміщено в публічному репозиторії GitHub {F.REPO_URL}, опис проєкту – на сторінці "
-        f"GitHub Pages {F.PAGES_URL}. Код організовано в такі каталоги (таблиця {d.next_tab()}).")
+    d.p(f"Вихідний код розміщено в публічному репозиторії GitHub {F.REPO_URL}; браузерну версію сервісу "
+        f"опубліковано на GitHub Pages за адресою {F.PAGES_URL} (п. 5.1). Код організовано в такі каталоги (таблиця {d.next_tab()}).")
     d.table("Структура репозиторію",
             ["Шлях", "Вміст"],
             [["compute/", "Обчислювальний мікросервіс: app.py, worker.py, engine.py, numeric.py, safe_parser.py, "
@@ -168,7 +168,11 @@ def build(d, refs):
              ["web/app/static/", "app.js, style.css, favicon.svg, vendor/ (Bootstrap, MathJax, Plotly)"],
              ["nginx/", "nginx.conf (TLS, заголовки безпеки, балансування), certs/ – сертифікат і ключ (не зберігаються в репозиторії)"],
              ["tests/", "Модульні та інтеграційні тести pytest (6 модулів)"],
-             ["loadtest/", "Скрипт навантажувального тестування load_test.py"],
+             ["loadtest/", "Навантажувальне тестування load_test.py, наскрізна перевірка smoke_check.py"],
+             ["pages/", "Браузерна версія для GitHub Pages: bridge.py, pyworker.js, static-api.js, history-page.js, "
+              "сторінки index.html і history.html, скрипт збирання build_pages.py"],
+             ["docs/", "Сайт GitHub Pages (зібрана браузерна версія, about.html), діаграми, знімки екрана, "
+              "звіти тестів, документи курсової роботи та скрипти їх генерування"],
              ["docker-compose.yml, .env.example, README.md", "Розгортання та документація"]],
             widths=[5.0, 11.5], font_size=11)
 
