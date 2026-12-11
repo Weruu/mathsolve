@@ -1,0 +1,42 @@
+sequenceDiagram
+  autonumber
+  actor К as Користувач
+  participant Б as Браузер (app.js)
+  participant N as Nginx
+  participant W as Веб-застосунок
+  participant T as TaskManager
+  participant C as Обчислювальний мікросервіс
+  participant D as PostgreSQL
+  К->>Б: Вводить вираз
+  Б->>N: POST /api/v1/validate (JWT cookie, X-CSRF-TOKEN)
+  N->>W: проксіювання
+  W->>T: validate(expression)
+  T->>C: POST /validate
+  C-->>T: valid, latex, recommendation | помилка + позиція
+  T-->>W: результат
+  W-->>Б: 200 JSON
+  Б-->>К: Попередній перегляд / підсвічування помилки
+  К->>Б: Натискає «Розв’язати»
+  Б->>N: POST /api/v1/solve
+  N->>W: проксіювання
+  W->>T: run(payload)
+  alt Немає вільних слотів
+    T-->>W: ServiceError 503
+    W-->>Б: 503 + Retry-After: 5
+  else Слот отримано
+    T->>C: POST /compute (через Nginx, least_conn)
+    C->>C: Безпечний розбір, обчислення в окремому процесі
+    alt Перевищено ліміт часу 5 с / 10 с
+      C-->>T: 504 TIMEOUT
+    else Успіх
+      C-->>T: result, latex, steps, plot
+    end
+    T-->>W: результат
+    W-->>Б: 200 JSON
+  end
+  Б-->>К: LaTeX (MathJax), кроки, графік (Plotly)
+  К->>Б: «Зберегти»
+  Б->>W: POST /api/v1/history
+  W->>D: INSERT computations (унікальний request_hash)
+  D-->>W: OK | дублікат
+  W-->>Б: 201 Created | 200 duplicate

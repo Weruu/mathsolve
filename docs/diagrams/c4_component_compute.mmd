@@ -1,0 +1,22 @@
+flowchart TB
+  in["Запит від веб-застосунку<br/>(через Nginx :8081)"]
+  subgraph C["Обчислювальний мікросервіс"]
+    app["<b>app.py</b><br/>/health, /validate, /compute"]
+    worker["<b>worker.py</b><br/>окремий процес, RLIMIT_AS/CPU,<br/>тайм-аут → 504"]
+    eng["<b>engine.py</b><br/>диспетчер операцій,<br/>кроки та графіки"]
+    parser["<b>safe_parser.py</b><br/>білий список AST,<br/>позиція помилки"]
+    latex["<b>latex_input.py</b><br/>LaTeX → Python"]
+    rec["<b>recommend.py</b><br/>рекомендація типу/операції"]
+    num["<b>numeric.py</b><br/>РК4 (оцінка Рунге),<br/>симплекс (правило Бленда)"]
+    sympy["SymPy 1.14 / NumPy"]
+  end
+  in --> app
+  app --> parser
+  app --> rec
+  app --> worker
+  worker --> eng
+  parser --> latex
+  eng --> parser
+  eng --> num
+  eng --> sympy
+  num --> sympy

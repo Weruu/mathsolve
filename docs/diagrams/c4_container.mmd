@@ -1,0 +1,19 @@
+flowchart TB
+  user(["👤 Користувач"])
+  subgraph B["MathSolve · Docker Compose"]
+    nginx["<b>Nginx 1.27</b><br/><i>[Контейнер: зворотний проксі]</i><br/>TLS 1.2/1.3, HTTP→HTTPS,<br/>балансування compute (least_conn)"]
+    web["<b>Веб-застосунок</b><br/><i>[Контейнер: Python 3.11, Flask 3, Gunicorn]</i><br/>Сторінки Jinja2, REST API /api/v1,<br/>JWT-автентифікація, TaskManager"]
+    compute["<b>Обчислювальний мікросервіс</b><br/><i>[Контейнер ×N: Flask, SymPy, NumPy]</i><br/>Безпечний розбір, символьні обчислення,<br/>РК4, метод Ньютона, симплекс-метод"]
+    db[("<b>PostgreSQL 15</b><br/><i>[Контейнер: СКБД]</i><br/>users, computations,<br/>token_revocations")]
+  end
+  browser["<b>Браузер</b><br/><i>[Клієнт: HTML, JS, Bootstrap 5.3,<br/>MathJax 3.2, Plotly.js 4.1 (локальні копії)]</i>"]
+  user --> browser
+  browser -- "HTTPS :443<br/>HTML / JSON" --> nginx
+  nginx -- "HTTP :8000" --> web
+  web -- "HTTP JSON<br/>nginx:8081" --> nginx
+  nginx -- "HTTP :5001<br/>/validate, /compute" --> compute
+  web -- "SQL (psycopg) :5432" --> db
+  classDef c fill:#438dd5,color:#fff,stroke:#2e6295
+  classDef d fill:#438dd5,color:#fff,stroke:#2e6295
+  class nginx,web,compute,browser c
+  class db d

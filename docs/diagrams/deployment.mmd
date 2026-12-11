@@ -1,0 +1,23 @@
+flowchart LR
+  client["Клієнтський пристрій<br/>Браузер"]
+  subgraph host["Сервер: Docker Engine (Linux)"]
+    subgraph edge["мережа edge_net"]
+      nginx["«контейнер» nginx:1.27-alpine<br/>:80, :443 (опубліковано)<br/>:8081 (внутрішній LB)"]
+    end
+    subgraph app["мережа app_net (internal)"]
+      web["«контейнер» web<br/>python:3.11-slim, Gunicorn<br/>1 worker × 8 threads, :8000"]
+      c1["«контейнер» compute #1<br/>Gunicorn 2×4, :5001<br/>1 CPU, 768 MiB"]
+      c2["«контейнер» compute #2<br/>Gunicorn 2×4, :5001<br/>1 CPU, 768 MiB"]
+    end
+    subgraph data["мережа data_net (internal)"]
+      db[("«контейнер» postgres:15<br/>:5432, том pgdata")]
+    end
+    vol[/"томи: pgdata, weblogs"/]
+  end
+  client -- "HTTPS 443" --> nginx
+  nginx -- "HTTP 8000" --> web
+  web -- "HTTP 8081" --> nginx
+  nginx -- "least_conn" --> c1
+  nginx -- "least_conn" --> c2
+  web -- "TCP 5432" --> db
+  db --- vol

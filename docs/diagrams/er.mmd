@@ -1,0 +1,27 @@
+erDiagram
+  users ||--o{ computations : "має"
+  users ||--o{ token_revocations : "відкликає"
+  users {
+    varchar36 id PK "UUID"
+    varchar254 email UK "унікальний"
+    varchar255 password_hash "bcrypt"
+    timestamptz created_at
+  }
+  computations {
+    varchar36 id PK "UUID"
+    varchar36 user_id FK "ON DELETE CASCADE"
+    text expression
+    varchar20 computation_type "symbolic | numeric"
+    varchar40 operation
+    varchar20 status
+    jsonb result "result, latex, steps, plot"
+    varchar64 request_hash "UNIQUE(user_id, request_hash)"
+    timestamptz created_at "індекс (user_id, created_at)"
+  }
+  token_revocations {
+    varchar36 jti PK
+    varchar10 token_type
+    varchar36 user_id FK
+    timestamptz expires_at
+    timestamptz revoked_at
+  }

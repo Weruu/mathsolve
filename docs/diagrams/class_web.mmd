@@ -1,0 +1,52 @@
+classDiagram
+  direction LR
+  class User {
+    +id: str
+    +email: str
+    +password_hash: str
+    +created_at: datetime
+  }
+  class Computation {
+    +id: str
+    +user_id: str
+    +expression: str
+    +computation_type: str
+    +operation: str
+    +status: str
+    +result: dict
+    +request_hash: str
+    +created_at: datetime
+  }
+  class TokenRevocation {
+    +jti: str
+    +token_type: str
+    +user_id: str
+    +expires_at: datetime
+  }
+  class TaskManager {
+    -_compute_url: str
+    -_timeout_s: float
+    -_slots: BoundedSemaphore
+    -_post: Callable
+    +run(payload) dict
+    +validate(expression) dict
+    -_unwrap(status, body) dict$
+  }
+  class ServiceError {
+    +status: int
+    +code: str
+    +message: str
+    +position: int | None
+    +retry_after: int | None
+    +to_dict() dict
+  }
+  class SlidingWindowLimiter {
+    -_limit: int
+    -_window: float
+    -_events: dict
+    -_lock: Lock
+    +allow(key) tuple
+  }
+  User "1" --> "0..*" Computation
+  User "1" --> "0..*" TokenRevocation
+  TaskManager ..> ServiceError : кидає

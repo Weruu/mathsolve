@@ -1,0 +1,10 @@
+flowchart TB
+  user(["👤 Користувач<br/><i>[Особа]</i><br/>Студент, науковець, фахівець;<br/>розв’язує математичні задачі"])
+  admin(["👤 Адміністратор інфраструктури<br/><i>[Особа]</i><br/>Розгортає та масштабує систему<br/>засобами Docker Compose і СКБД"])
+  sys["<b>MathSolve</b><br/><i>[Програмна система]</i><br/>Веб-сервіс символьних і числових<br/>обчислень із покроковими розв’язками,<br/>графіками та журналом обчислень"]
+  user -- "Реєструється, вводить вирази,<br/>переглядає результати та історію<br/>[HTTPS, браузер]" --> sys
+  admin -. "docker compose up / --scale,<br/>резервне копіювання БД" .-> sys
+  classDef person fill:#08427b,color:#fff,stroke:#052e56
+  classDef system fill:#1168bd,color:#fff,stroke:#0b4884
+  class user,admin person
+  class sys system

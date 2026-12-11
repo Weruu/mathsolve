@@ -1,0 +1,22 @@
+flowchart TB
+  nginx["Nginx"]
+  subgraph W["Веб-застосунок (Flask)"]
+    pages["<b>pages_bp</b> (views.py)<br/>/, /register, /login,<br/>/solve, /history"]
+    api["<b>api_bp</b> (api.py)<br/>/api/v1/auth/*, /solve,<br/>/validate, /history"]
+    jwt["<b>JWTManager</b><br/>HS256, HttpOnly cookie,<br/>CSRF, відкликання"]
+    sec["<b>security.py</b><br/>bcrypt(12), перевірка email,<br/>SlidingWindowLimiter"]
+    tm["<b>TaskManager</b> (task_manager.py)<br/>BoundedSemaphore, тайм-аути 5/10 с,<br/>503 Retry-After"]
+    models["<b>models.py</b> (SQLAlchemy)<br/>User, Computation,<br/>TokenRevocation"]
+  end
+  db[("PostgreSQL 15")]
+  comp["Обчислювальний мікросервіс"]
+  nginx --> pages
+  nginx --> api
+  api --> jwt
+  api --> sec
+  api --> tm
+  api --> models
+  pages --> models
+  jwt --> models
+  models --> db
+  tm -- "HTTP JSON" --> comp

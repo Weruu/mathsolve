@@ -1,0 +1,57 @@
+flowchart LR
+  subgraph WEB["«package» web"]
+    direction TB
+    subgraph APP["«package» app"]
+      init["__init__<br/>(фабрика create_app)"]
+      api["api<br/>(REST /api/v1)"]
+      views["views<br/>(сторінки)"]
+      models["models<br/>(ORM)"]
+      sec["security"]
+      tm["task_manager"]
+      subgraph UI["«package» templates, static"]
+        tpl["*.html (Jinja2)"]
+        js["js/app.js, css/style.css"]
+        vendor["vendor: Bootstrap,<br/>MathJax, Plotly"]
+      end
+    end
+    wsgi["wsgi"]
+  end
+  subgraph COMP["«package» compute"]
+    direction TB
+    capp["app"]
+    worker["worker"]
+    engine["engine"]
+    numeric["numeric"]
+    parser["safe_parser"]
+    latex["latex_input"]
+    rec["recommend"]
+    errors["errors"]
+  end
+  subgraph TESTS["«package» tests"]
+    t["test_* (pytest)"]
+  end
+  subgraph INFRA["«package» інфраструктура"]
+    dc["docker-compose.yml"]
+    ng["nginx/nginx.conf"]
+    lt["loadtest/load_test.py"]
+  end
+  wsgi --> init
+  init --> api
+  init --> views
+  api --> models
+  api --> sec
+  api --> tm
+  views --> models
+  views --> tpl
+  tpl --> js
+  tm -. "HTTP JSON" .-> capp
+  capp --> worker --> engine
+  capp --> parser
+  capp --> rec
+  engine --> numeric
+  engine --> parser
+  parser --> latex
+  parser --> errors
+  numeric --> errors
+  t -. "«test»" .-> APP
+  t -. "«test»" .-> COMP

@@ -1,0 +1,25 @@
+---
+config:
+  flowchart:
+    nodeSpacing: 22
+    rankSpacing: 24
+    padding: 6
+  themeVariables:
+    fontSize: 22px
+---
+flowchart TD
+  A([Початок: текст виразу]) --> B{"Довжина ≤ 512<br/>і не порожній?"}
+  B -- ні --> E1[/"InputError: INVALID_EXPRESSION /<br/>EXPRESSION_TOO_COMPLEX"/]
+  B -- так --> C{"Схожий на LaTeX?"}
+  C -- так --> D["latex_input.to_python:<br/>\\frac, \\sqrt, \\int, ^ → **,<br/>неявне множення"]
+  C -- ні --> D2["Неявне множення,<br/>«=» → «==»"]
+  D --> F["ast.parse(mode='eval')"]
+  D2 --> F
+  F -- SyntaxError --> E2[/"InputError + позиція<br/>(відображена на вихідний текст)"/]
+  F --> G["Обхід дерева AST"]
+  G --> H{"Вузол з білого списку?<br/>(числа, імена, + − * / **,<br/>дозволені функції)"}
+  H -- ні --> E3[/"InputError: INVALID_EXPRESSION<br/>+ позиція"/]
+  H -- так --> I{"Числовий показник<br/>степеня ≤ 1000?"}
+  I -- ні --> E4[/"InputError + позиція показника"/]
+  I -- так --> J["Побудова виразу SymPy<br/>без eval / sympify"]
+  J --> K([ParsedInput: call, args])

@@ -1,0 +1,66 @@
+classDiagram
+  direction LR
+  class ParsedInput {
+    +call: str | None
+    +args: list
+    +source: str
+    +python: str
+    +from_latex: bool
+  }
+  class InputError {
+    +message: str
+    +code: str
+    +position: int | None
+    +to_dict() dict
+  }
+  class RK4Result {
+    +ts: list~float~
+    +ys: list~float~
+    +first_k: tuple
+    +h: float
+  }
+  class LinearProblem {
+    +sense: str
+    +variables: list
+    +objective: list~Fraction~
+    +rows: list
+  }
+  class _Tableau {
+    +a: list
+    +b: list~Fraction~
+    +basis: list~int~
+    +names: list~str~
+    +pivot(row, col)
+    +maximize(cost) str
+  }
+  class SafeParser {
+    <<module safe_parser>>
+    +parse_input(text) ParsedInput
+  }
+  class Engine {
+    <<module engine>>
+    +compute(payload) dict
+  }
+  class Numeric {
+    <<module numeric>>
+    +rk4(f, t0, t1, y0, n) RK4Result
+    +solve_ode(expr, options) dict
+    +parse_lp(text) LinearProblem
+    +simplex(problem) dict
+  }
+  class Worker {
+    <<module worker>>
+    +run_with_timeout(payload) dict
+  }
+  class ComputationTimeout
+  InputError --|> ValueError
+  ComputationTimeout --|> Exception
+  SafeParser ..> ParsedInput : створює
+  SafeParser ..> InputError : кидає
+  Engine ..> SafeParser
+  Engine ..> Numeric
+  Numeric ..> RK4Result
+  Numeric ..> LinearProblem
+  Numeric *-- _Tableau
+  Worker ..> Engine
+  Worker ..> ComputationTimeout

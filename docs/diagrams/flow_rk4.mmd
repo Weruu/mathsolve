@@ -1,0 +1,23 @@
+---
+config:
+  flowchart:
+    nodeSpacing: 22
+    rankSpacing: 24
+    padding: 6
+  themeVariables:
+    fontSize: 22px
+---
+flowchart TD
+  A(["Початок: y′ = f(t, y), y(t0) = y0, [t0, t1], n"]) --> B{"10 ≤ n ≤ 100000?"}
+  B -- ні --> E[/"InputError: INVALID_OPTIONS"/]
+  B -- так --> C["n ← парне, h = (t1 − t0) / n"]
+  C --> D["i = 0"]
+  D --> F["k1 = f(tᵢ, yᵢ)<br/>k2 = f(tᵢ + h/2, yᵢ + h·k1/2)<br/>k3 = f(tᵢ + h/2, yᵢ + h·k2/2)<br/>k4 = f(tᵢ + h, yᵢ + h·k3)"]
+  F --> G["yᵢ₊₁ = yᵢ + h(k1 + 2k2 + 2k3 + k4)/6"]
+  G --> H{"|yᵢ₊₁| скінченне?"}
+  H -- ні --> X(["Статус: no_solution — переповнення"])
+  H -- так --> I{"i + 1 < n?"}
+  I -- так --> J["i ← i + 1"] --> F
+  I -- ні --> K["Повторний розрахунок із кроком 2h"]
+  K --> L["Оцінка Рунге:<br/>R = |y(h) − y(2h)| / 15"]
+  L --> M(["Результат: y(t1), R, кроки, графік"])
