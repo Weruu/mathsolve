@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}розв’язання математичних задач онлайн{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="p-4 bg-light border rounded">
+      <h1 class="h3">Розв’яжіть математичні задачі онлайн</h1>
+      <p>Символьні та числові обчислення, покрокові розв’язання й інтерактивні графіки — прямо в браузері,
+         без встановлення спеціалізованих програм.</p>
+      {% if not user %}
+        <a class="btn btn-primary me-2" href="{{ url_for('pages.register_page') }}">Зареєструватися</a>
+        <a class="btn btn-outline-secondary" href="{{ url_for('pages.login_page') }}">Увійти</a>
+        <p class="small text-muted mt-3 mb-0">Для збереження результатів і журналу обчислень потрібна реєстрація.</p>
+      {% else %}
+        <a class="btn btn-primary" href="{{ url_for('pages.solve_page') }}">Перейти до розв’язання</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="p-3 border rounded">
+      <h2 class="h6">Приклад розв’язання</h2>
+      <code>integrate(x**2*sin(x), x)</code>
+      <div class="mt-2">\[ \int x^2 \sin x \, dx = -x^2\cos x + 2x\sin x + 2\cos x + C \]</div>
+      <p class="small text-muted mb-0">Символьний тип, операція integrate</p>
+    </div>
+  </div>
+</div>
+<div class="row g-3 mt-2">
+  <div class="col-md-4"><div class="card card-body h-100"><h3 class="h6">Символьні обчислення</h3>
+    <p class="small mb-0">Рівняння, похідні, інтеграли, спрощення, розкладання на множники (SymPy).</p></div></div>
+  <div class="col-md-4"><div class="card card-body h-100"><h3 class="h6">Числові методи</h3>
+    <p class="small mb-0">Задача Коші методом Рунге–Кутти 4-го порядку, корінь рівняння методом Ньютона, лінійне програмування симплекс-методом.</p></div></div>
+  <div class="col-md-4"><div class="card card-body h-100"><h3 class="h6">Кроки та графіки</h3>
+    <p class="small mb-0">Результат у LaTeX, покрокове пояснення для підтримуваних задач, інтерактивний графік.</p></div></div>
+</div>
+{% endblock %}

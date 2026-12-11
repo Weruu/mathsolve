@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MathSolve — {% block title %}веб-сервіс розв’язання задач{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/mathjax-config.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='vendor/mathjax/tex-svg.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='vendor/plotly/plotly.min.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body data-page="{{ page or '' }}">
+<nav class="navbar navbar-expand-md navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('pages.index') }}">MathSolve</a>
+    <div class="navbar-nav me-auto">
+      {% if user %}
+        <a class="nav-link {{ 'active' if page == 'solve' }}" href="{{ url_for('pages.solve_page') }}">Розв’язання</a>
+        <a class="nav-link {{ 'active' if page == 'history' }}" href="{{ url_for('pages.history_page') }}">Історія</a>
+      {% endif %}
+    </div>
+    <div class="navbar-nav">
+      {% if user %}
+        <span class="navbar-text me-3">{{ user.email }}</span>
+        <button class="btn btn-outline-light btn-sm" id="logout-btn" type="button">Вийти</button>
+      {% else %}
+        <a class="nav-link" href="{{ url_for('pages.login_page') }}">Увійти</a>
+        <a class="nav-link" href="{{ url_for('pages.register_page') }}">Зареєструватися</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+<main class="container">
+  {% block content %}{% endblock %}
+</main>
+<script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

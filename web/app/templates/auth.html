@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ 'реєстрація' if mode == 'register' else 'вхід' }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    {% if mode == 'register' %}
+    <form id="auth-form" class="card card-body" data-mode="register" novalidate>
+      <h1 class="h4 mb-3">Реєстрація</h1>
+      <div class="mb-3">
+        <label class="form-label" for="email">Email</label>
+        <input class="form-control" id="email" name="email" type="email" required autocomplete="email">
+        <div class="invalid-feedback" id="email-error"></div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">Пароль</label>
+        <input class="form-control" id="password" name="password" type="password" required minlength="8"
+               autocomplete="new-password">
+        <div class="form-text">Не менше 8 символів</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password_confirm">Підтвердження пароля</label>
+        <input class="form-control" id="password_confirm" name="password_confirm" type="password" required
+               autocomplete="new-password">
+        <div class="invalid-feedback" id="confirm-error">Паролі не збігаються</div>
+      </div>
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" id="terms" required>
+        <label class="form-check-label" for="terms">Погоджуюсь з умовами сервісу</label>
+      </div>
+      <div class="alert alert-danger d-none" id="form-error" role="alert"></div>
+      <button class="btn btn-primary w-100" id="submit-btn" type="submit" disabled>Створити акаунт</button>
+      <p class="small mt-3 mb-0">Вже маєте акаунт? <a href="{{ url_for('pages.login_page') }}">Увійдіть</a></p>
+    </form>
+    {% else %}
+    <form id="auth-form" class="card card-body" data-mode="login" novalidate>
+      <h1 class="h4 mb-3">Вхід</h1>
+      <div class="mb-3">
+        <label class="form-label" for="email">Email</label>
+        <input class="form-control" id="email" name="email" type="email" required autocomplete="email">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">Пароль</label>
+        <input class="form-control" id="password" name="password" type="password" required
+               autocomplete="current-password">
+      </div>
+      <div class="alert alert-danger d-none" id="form-error" role="alert"></div>
+      <button class="btn btn-primary w-100" id="submit-btn" type="submit">Увійти</button>
+      <p class="small mt-3 mb-0">Ще не зареєстровані? <a href="{{ url_for('pages.register_page') }}">Створіть акаунт</a></p>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

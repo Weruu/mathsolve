@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}помилка {{ code }}{% endblock %}
+{% block content %}
+<div class="alert alert-warning">
+  <h1 class="h5">Помилка {{ code }}</h1>
+  <p class="mb-0">{{ message }}</p>
+</div>
+<a href="{{ url_for('pages.index') }}">На головну</a>
+{% endblock %}

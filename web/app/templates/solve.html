@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}розв’язання{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card card-body">
+      <h1 class="h4">Нова задача</h1>
+      <div class="row g-2 mb-3">
+        <div class="col-sm-6">
+          <label class="form-label" for="task-type">Тип обчислень</label>
+          <select class="form-select" id="task-type">
+            <option value="symbolic">Символьне</option>
+            <option value="numeric">Числове</option>
+          </select>
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label" for="task-op">Операція</label>
+          <select class="form-select" id="task-op"></select>
+        </div>
+      </div>
+      <label class="form-label" for="expression" id="expression-label">Вираз або рівняння (синтаксис Python/SymPy або LaTeX)</label>
+      <textarea class="form-control font-monospace" id="expression" rows="3" maxlength="512"
+                spellcheck="false" aria-describedby="syntax-status"
+                placeholder="integrate(x**2*sin(x), x)  або  \int x^2 \sin x \, dx"></textarea>
+      <div class="expr-highlight font-monospace small mt-1 d-none" id="error-highlight" aria-hidden="true"></div>
+      <div class="small mt-1" id="syntax-status" aria-live="polite"></div>
+      <div class="small text-muted d-none" id="interpreted"></div>
+      <div class="mt-2 d-none" id="preview-card">
+        <div class="small text-muted">Попередній перегляд</div>
+        <div class="p-2 border rounded bg-light text-center" id="preview" aria-live="polite"></div>
+      </div>
+      <div class="alert alert-primary small py-2 mt-2 d-none d-flex justify-content-between align-items-center gap-2"
+           id="recommendation" role="status">
+        <span id="recommendation-text"></span>
+        <button class="btn btn-sm btn-primary" id="apply-recommendation" type="button">Застосувати</button>
+      </div>
+      <div class="row g-2 mt-2 d-none" id="numeric-options">
+        <div class="col-6 col-md-3" data-for="ode"><label class="form-label small" for="opt-t0">t0</label>
+          <input class="form-control form-control-sm" id="opt-t0" value="0" inputmode="decimal"></div>
+        <div class="col-6 col-md-3" data-for="ode"><label class="form-label small" for="opt-t1">t1</label>
+          <input class="form-control form-control-sm" id="opt-t1" value="5" inputmode="decimal"></div>
+        <div class="col-6 col-md-3" data-for="ode"><label class="form-label small" for="opt-y0">y0 = y(t0)</label>
+          <input class="form-control form-control-sm" id="opt-y0" value="1" inputmode="decimal"></div>
+        <div class="col-6 col-md-3" data-for="ode"><label class="form-label small" for="opt-n">Кроків n</label>
+          <input class="form-control form-control-sm" id="opt-n" value="1000" inputmode="numeric"></div>
+        <div class="col-6 col-md-3" data-for="root"><label class="form-label small" for="opt-x0">Початкове x0</label>
+          <input class="form-control form-control-sm" id="opt-x0" value="1" inputmode="decimal"></div>
+      </div>
+      <div class="mt-3 d-flex gap-2">
+        <button class="btn btn-primary" id="solve-btn" type="button" disabled>Розв’язати</button>
+        <button class="btn btn-outline-secondary" id="clear-btn" type="button">Очистити</button>
+      </div>
+      <div class="alert alert-danger mt-3 d-none" id="solve-error" role="alert"></div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card card-body bg-light" id="examples">
+      <h2 class="h6">Приклади запису</h2>
+      <ul class="list-unstyled small mb-2">
+        <li><code>x**2 - 5*x + 6 = 0</code> або <code>x^2 - 5x + 6 = 0</code></li>
+        <li><code>integrate(x**2*sin(x), x)</code> або <code>\int x^2 \sin x \, dx</code></li>
+        <li><code>diff(sin(x)*exp(x), x)</code> або <code>\frac{d}{dx}(\sin x \cdot e^{x})</code></li>
+        <li><code>\frac{x^2 - 1}{x - 1}</code> (операція «Спростити»)</li>
+        <li><code>[x + y - 3, x - y - 1]</code> (система рівнянь)</li>
+      </ul>
+      <h2 class="h6">Числові методи</h2>
+      <ul class="list-unstyled small mb-0">
+        <li>ОДУ (RK4): права частина <code>-2*y</code>, задайте t0, t1, y0</li>
+        <li>Корінь (Ньютон): <code>cos(x) - x</code>, задайте x0</li>
+        <li>Симплекс: <code>max 3x + 5y; x &lt;= 4; 2y &lt;= 12; 3x + 2y &lt;= 18</code></li>
+      </ul>
+    </div>
+    <div class="card card-body mt-3 d-none" id="result-card">
+      <div>
+        <h2 class="h5 mb-0">Результат</h2>
+        <span class="small text-muted d-block" id="result-meta"></span>
+      </div>
+      <div class="mt-2 p-2 border rounded bg-white" id="result-latex"></div>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <button class="btn btn-outline-primary btn-sm" id="steps-btn" type="button">Показати кроки</button>
+        <button class="btn btn-outline-primary btn-sm" id="plot-btn" type="button">Побудувати графік</button>
+        <button class="btn btn-success btn-sm" id="save-btn" type="button">Зберегти</button>
+      </div>
+      <ol class="small mt-3 d-none" id="steps-list"></ol>
+      <div class="mt-3 d-none" id="plot-box"></div>
+      <div class="alert alert-info small mt-2 d-none" id="result-info" role="status"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

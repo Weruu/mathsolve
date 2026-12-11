@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}історія обчислень{% endblock %}
+{% block content %}
+<h1 class="h4">Історія обчислень</h1>
+<p class="small text-muted">Лише ваші записи, у зворотному хронологічному порядку.</p>
+{% if items %}
+<div class="table-responsive">
+<table class="table table-sm align-middle">
+  <thead><tr><th>Дата</th><th>Вираз</th><th>Тип</th><th>Результат</th><th>Дії</th></tr></thead>
+  <tbody>
+  {% for item in items %}
+    <tr data-id="{{ item.id }}">
+      <td class="small">{{ item.created_at.strftime('%d.%m.%Y %H:%M') if item.created_at else '' }}</td>
+      <td><code>{{ item.expression }}</code></td>
+      <td class="small">{{ 'Символьне' if item.computation_type == 'symbolic' else 'Числове' }}</td>
+      <td class="small text-break">{{ item.result.get('result', '') }}</td>
+      <td class="text-nowrap">
+        <a class="btn btn-outline-primary btn-sm" href="{{ url_for('pages.history_detail_page', item_id=item.id) }}">Відкрити</a>
+        <button class="btn btn-outline-danger btn-sm js-delete" type="button">Видалити</button>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="alert alert-secondary">У вас ще немає збережених обчислень.</div>
+{% endif %}
+{% endblock %}
