@@ -1,0 +1,6 @@
+NAME                  IMAGE               COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+mathsolve-compute-1   mathsolve-compute   "gunicorn --workers …"   compute   3 minutes ago    Up 3 minutes (healthy)    
+mathsolve-compute-2   mathsolve-compute   "gunicorn --workers …"   compute   3 minutes ago    Up 3 minutes (healthy)    
+mathsolve-db-1        postgres:15         "docker-entrypoint.s…"   db        47 minutes ago   Up 47 minutes (healthy)   
+mathsolve-nginx-1     nginx:1.27-alpine   "/docker-entrypoint.…"   nginx     46 minutes ago   Up 46 minutes             0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp
+mathsolve-web-1       mathsolve-web       "gunicorn --workers …"   web       9 minutes ago    Up 9 minutes (healthy)    8000/tcp

@@ -1,0 +1,8 @@
+NAME                  STATUS
+mathsolve-compute-1   Up 4 minutes (healthy)
+mathsolve-compute-2   Up 4 minutes (healthy)
+mathsolve-compute-3   Up 44 seconds (healthy)
+mathsolve-compute-4   Up 43 seconds (healthy)
+mathsolve-db-1        Up 11 minutes (healthy)
+mathsolve-nginx-1     Up 10 minutes
+mathsolve-web-1       Up 4 minutes (healthy)

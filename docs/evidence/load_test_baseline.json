@@ -1,0 +1,30 @@
+{
+  "users": 1,
+  "requests_per_user": 30,
+  "think_time_s": 0.2,
+  "max_concurrent_users": 1,
+  "duration_s": 11.0,
+  "total_solve_requests": 30,
+  "status_counts": {
+    "200": 30
+  },
+  "error_rate": 0.0,
+  "symbolic": {
+    "count": 19,
+    "mean_s": 0.177,
+    "p50_s": 0.19,
+    "p95_s": 0.251,
+    "max_s": 0.265,
+    "limit_s": 5.0,
+    "within_limit": true
+  },
+  "numeric": {
+    "count": 11,
+    "mean_s": 0.071,
+    "p50_s": 0.048,
+    "p95_s": 0.122,
+    "max_s": 0.13,
+    "limit_s": 10.0,
+    "within_limit": true
+  }
+}

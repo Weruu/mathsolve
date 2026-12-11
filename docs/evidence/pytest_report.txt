@@ -1,0 +1,193 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: mathsolve
+plugins: anyio-4.13.0, cov-7.1.0
+collecting ... collected 142 items
+
+tests/test_compute_api.py::test_health PASSED                            [  0%]
+tests/test_compute_api.py::test_compute_solve PASSED                     [  1%]
+tests/test_compute_api.py::test_compute_invalid_expression_returns_400 PASSED [  2%]
+tests/test_compute_api.py::test_compute_rejects_unknown_type PASSED      [  2%]
+tests/test_compute_api.py::test_validate_endpoint PASSED                 [  3%]
+tests/test_compute_api.py::test_timeout_returns_504 PASSED               [  4%]
+tests/test_engine.py::test_solve_quadratic_t08 PASSED                    [  4%]
+tests/test_engine.py::test_solve_equation_with_equals_sign PASSED        [  5%]
+tests/test_engine.py::test_no_real_solution_t14 PASSED                   [  6%]
+tests/test_engine.py::test_integrate_by_parts_t07 PASSED                 [  7%]
+tests/test_engine.py::test_differentiate_with_call_syntax PASSED         [  7%]
+tests/test_engine.py::test_simplify_operation_without_call PASSED        [  8%]
+tests/test_engine.py::test_ode_value_t18 PASSED                          [  9%]
+tests/test_engine.py::test_newton_root PASSED                            [  9%]
+tests/test_engine.py::test_numeric_rejects_symbolic_operation PASSED     [ 10%]
+tests/test_engine.py::test_ode_requires_t1_greater_than_t0 PASSED        [ 11%]
+tests/test_engine.py::test_equation_with_non_solve_operation_is_rejected[integrate] PASSED [ 11%]
+tests/test_engine.py::test_equation_with_non_solve_operation_is_rejected[differentiate] PASSED [ 12%]
+tests/test_engine.py::test_equation_with_non_solve_operation_is_rejected[simplify] PASSED [ 13%]
+tests/test_engine.py::test_equation_with_non_solve_operation_is_rejected[factor] PASSED [ 14%]
+tests/test_engine.py::test_equation_with_non_solve_operation_is_rejected[expand] PASSED [ 14%]
+tests/test_engine.py::test_equation_without_analytic_solution_is_not_a_server_error PASSED [ 15%]
+tests/test_engine.py::test_equation_that_simplifies_to_constant[exp(x) = 0-no_solution] PASSED [ 16%]
+tests/test_engine.py::test_equation_that_simplifies_to_constant[2 = 2-success] PASSED [ 16%]
+tests/test_engine.py::test_equation_with_constant_value_is_rejected_for_other_operations PASSED [ 17%]
+tests/test_engine.py::test_absolute_value_equation_is_solved_over_reals PASSED [ 18%]
+tests/test_engine.py::test_newton_handles_abs_and_removable_singularity[abs(x) - 1-3-1.0] PASSED [ 19%]
+tests/test_engine.py::test_newton_handles_abs_and_removable_singularity[(x**2 - 1)/(x - 1)-0.5--1.0] PASSED [ 19%]
+tests/test_engine.py::test_newton_undefined_point_returns_no_solution PASSED [ 20%]
+tests/test_input_features.py::test_latex_is_converted_to_python[\\frac{x^2 - 1}{x - 1}-((x**2 - 1)/(x - 1))] PASSED [ 21%]
+tests/test_input_features.py::test_latex_is_converted_to_python[\\int x^2 \\sin x \\, dx-integrate(x**2*sin(x), x)] PASSED [ 21%]
+tests/test_input_features.py::test_latex_is_converted_to_python[\\sqrt{x} + \\ln(x)-sqrt(x) + log(x)] PASSED [ 22%]
+tests/test_input_features.py::test_latex_is_converted_to_python[2x^2 - 5x + 6 = 0-2*x**2 - 5*x + 6 = 0] PASSED [ 23%]
+tests/test_input_features.py::test_latex_is_converted_to_python[(x+1)(x-1)-(x+1)*(x-1)] PASSED [ 23%]
+tests/test_input_features.py::test_latex_is_converted_to_python[2\\pi x-2*(pi)*x] PASSED [ 24%]
+tests/test_input_features.py::test_latex_is_converted_to_python[$x^{3} \\cdot e^{x}$-x**3 * E**(x)] PASSED [ 25%]
+tests/test_input_features.py::test_latex_integral_gives_same_result_as_python_syntax PASSED [ 26%]
+tests/test_input_features.py::test_latex_derivative PASSED               [ 26%]
+tests/test_input_features.py::test_unsupported_latex_is_rejected[\\alpha + x] PASSED [ 27%]
+tests/test_input_features.py::test_unsupported_latex_is_rejected[\\frac{x}{] PASSED [ 28%]
+tests/test_input_features.py::test_unsupported_latex_is_rejected[\\int x] PASSED [ 28%]
+tests/test_input_features.py::test_error_position_points_to_wrong_part[x + * 2-5] PASSED [ 29%]
+tests/test_input_features.py::test_error_position_points_to_wrong_part[x + foo(2)-5] PASSED [ 30%]
+tests/test_input_features.py::test_error_position_points_to_wrong_part[x**2 + y9-8] PASSED [ 30%]
+tests/test_input_features.py::test_error_position_points_to_wrong_part[x = = 2-5] PASSED [ 31%]
+tests/test_input_features.py::test_error_position_points_to_wrong_part[x**1001-4] PASSED [ 32%]
+tests/test_input_features.py::test_type_recommendation[max 3x + 5y; x <= 4-numeric-simplex] PASSED [ 33%]
+tests/test_input_features.py::test_type_recommendation[-2*y + t-numeric-ode] PASSED [ 33%]
+tests/test_input_features.py::test_type_recommendation[cos(x) = x-numeric-root] PASSED [ 34%]
+tests/test_input_features.py::test_type_recommendation[x**2 - 4 = 0-symbolic-solve] PASSED [ 35%]
+tests/test_input_features.py::test_type_recommendation[integrate(x, x)-symbolic-integrate] PASSED [ 35%]
+tests/test_input_features.py::test_type_recommendation[[x + y - 3, x - y - 1]-symbolic-solve] PASSED [ 36%]
+tests/test_input_features.py::test_symbolic_exponent_is_allowed_but_large_numeric_is_not PASSED [ 37%]
+tests/test_input_features.py::test_validate_returns_input_preview_latex[integrate(x**2*sin(x), x)-\\int x^{2} \\sin{\\left(x \\right)}\\, dx] PASSED [ 38%]
+tests/test_input_features.py::test_validate_returns_input_preview_latex[[x + y - 3, x - y - 1]-\\begin{cases}x + y - 3 \\\\ x - y - 1\\end{cases}] PASSED [ 38%]
+tests/test_input_features.py::test_validate_returns_input_preview_latex[\\frac{x^2-1}{x-1}-\\frac{x^{2} - 1}{x - 1}] PASSED [ 39%]
+tests/test_input_features.py::test_system_can_be_written_with_equals_or_semicolons[[x + y = 3, x - y = 1]] PASSED [ 40%]
+tests/test_input_features.py::test_system_can_be_written_with_equals_or_semicolons[x + y = 3; x - y = 1] PASSED [ 40%]
+tests/test_input_features.py::test_system_can_be_written_with_equals_or_semicolons[[x + y - 3, x - y - 1]] PASSED [ 41%]
+tests/test_input_features.py::test_typographic_unicode_symbols_are_accepted[x\xb2 \u2212 4 = 0-[-2, 2]] PASSED [ 42%]
+tests/test_input_features.py::test_typographic_unicode_symbols_are_accepted[2\xb7x \xd7 3 = 12-[2]] PASSED [ 42%]
+tests/test_input_features.py::test_error_position_in_second_equation_of_system PASSED [ 43%]
+tests/test_numeric.py::test_rk4_matches_exact_solution[-2*y-<lambda>] PASSED [ 44%]
+tests/test_numeric.py::test_rk4_matches_exact_solution[t-<lambda>] PASSED [ 45%]
+tests/test_numeric.py::test_rk4_matches_exact_solution[y*cos(t)-<lambda>] PASSED [ 45%]
+tests/test_numeric.py::test_rk4_has_fourth_order_convergence PASSED      [ 46%]
+tests/test_numeric.py::test_rk4_agrees_with_scipy_solve_ivp PASSED       [ 47%]
+tests/test_numeric.py::test_rk4_steps_contain_method_details PASSED      [ 47%]
+tests/test_numeric.py::test_rk4_overflow_reports_no_solution PASSED      [ 48%]
+tests/test_numeric.py::test_rk4_rejects_bad_options[options0] PASSED     [ 49%]
+tests/test_numeric.py::test_rk4_rejects_bad_options[options1] PASSED     [ 50%]
+tests/test_numeric.py::test_rk4_rejects_bad_options[options2] PASSED     [ 50%]
+tests/test_numeric.py::test_rk4_rejects_bad_options[options3] PASSED     [ 51%]
+tests/test_numeric.py::test_ode_rejects_foreign_variables PASSED         [ 52%]
+tests/test_numeric.py::test_newton_transcendental_equation PASSED        [ 52%]
+tests/test_numeric.py::test_newton_accepts_equation_form[cos(x) = x] PASSED [ 53%]
+tests/test_numeric.py::test_newton_accepts_equation_form[cos(x) - x = 0] PASSED [ 54%]
+tests/test_numeric.py::test_newton_accepts_equation_form[x = cos(x)] PASSED [ 54%]
+tests/test_numeric.py::test_newton_rejects_system PASSED                 [ 55%]
+tests/test_numeric.py::test_newton_zero_derivative PASSED                [ 56%]
+tests/test_numeric.py::test_simplex_optimum[max 3x + 5y; x <= 4; 2y <= 12; 3x + 2y <= 18-36] PASSED [ 57%]
+tests/test_numeric.py::test_simplex_optimum[min 2x + 3y; x + y >= 4; x + 3y >= 6; x <= 10-9] PASSED [ 57%]
+tests/test_numeric.py::test_simplex_optimum[max x + 2y + 3z; x + y + z = 10; x - y >= 1; z <= 4-20.5] PASSED [ 58%]
+tests/test_numeric.py::test_simplex_optimum[max 5x + 4y; 6x + 4y <= 24; x + 2y <= 6; -x + y <= 1; y <= 2-21] PASSED [ 59%]
+tests/test_numeric.py::test_simplex_agrees_with_scipy_linprog[max 3x + 5y; x <= 4; 2y <= 12; 3x + 2y <= 18-36] PASSED [ 59%]
+tests/test_numeric.py::test_simplex_agrees_with_scipy_linprog[min 2x + 3y; x + y >= 4; x + 3y >= 6; x <= 10-9] PASSED [ 60%]
+tests/test_numeric.py::test_simplex_agrees_with_scipy_linprog[max x + 2y + 3z; x + y + z = 10; x - y >= 1; z <= 4-20.5] PASSED [ 61%]
+tests/test_numeric.py::test_simplex_agrees_with_scipy_linprog[max 5x + 4y; 6x + 4y <= 24; x + 2y <= 6; -x + y <= 1; y <= 2-21] PASSED [ 61%]
+tests/test_numeric.py::test_simplex_unbounded_and_infeasible PASSED      [ 62%]
+tests/test_numeric.py::test_simplex_plot_for_two_variables PASSED        [ 63%]
+tests/test_numeric.py::test_simplex_rejects_invalid_problems[max x*y; x <= 1] PASSED [ 64%]
+tests/test_numeric.py::test_simplex_rejects_invalid_problems[max x + y] PASSED [ 64%]
+tests/test_numeric.py::test_simplex_rejects_invalid_problems[max x + y; x < 1] PASSED [ 65%]
+tests/test_numeric.py::test_simplex_rejects_invalid_problems[max x + y; __import__('os') <= 1] PASSED [ 66%]
+tests/test_numeric.py::test_address_space_limit_is_relative_to_current_size PASSED [ 66%]
+tests/test_numeric.py::test_address_space_limit_missing_proc_returns_none PASSED [ 67%]
+tests/test_safe_parser.py::test_allowed_expressions_are_parsed[x**2 - 4] PASSED [ 68%]
+tests/test_safe_parser.py::test_allowed_expressions_are_parsed[integrate(x**2*sin(x), x)] PASSED [ 69%]
+tests/test_safe_parser.py::test_allowed_expressions_are_parsed[solve(x**2 - 5*x + 6, x)] PASSED [ 69%]
+tests/test_safe_parser.py::test_allowed_expressions_are_parsed[diff(sin(x)*exp(x), x)] PASSED [ 70%]
+tests/test_safe_parser.py::test_allowed_expressions_are_parsed[x**2 - 5*x + 6 = 0] PASSED [ 71%]
+tests/test_safe_parser.py::test_allowed_expressions_are_parsed[sqrt(x) + log(x) + abs(x) + tan(x) + cos(x)] PASSED [ 71%]
+tests/test_safe_parser.py::test_allowed_expressions_are_parsed[simplify((x**2 - 1)/(x - 1))] PASSED [ 72%]
+tests/test_safe_parser.py::test_top_level_call_is_detected PASSED        [ 73%]
+tests/test_safe_parser.py::test_forbidden_input_is_rejected[__import__('os').system('ls')-INVALID_EXPRESSION] PASSED [ 73%]
+tests/test_safe_parser.py::test_forbidden_input_is_rejected[open('/etc/passwd')-INVALID_EXPRESSION] PASSED [ 74%]
+tests/test_safe_parser.py::test_forbidden_input_is_rejected[x.__class__-INVALID_EXPRESSION] PASSED [ 75%]
+tests/test_safe_parser.py::test_forbidden_input_is_rejected[(lambda: 1)()-INVALID_EXPRESSION] PASSED [ 76%]
+tests/test_safe_parser.py::test_forbidden_input_is_rejected[x**1001-EXPRESSION_TOO_COMPLEX] PASSED [ 76%]
+tests/test_safe_parser.py::test_forbidden_input_is_rejected['text'-INVALID_EXPRESSION] PASSED [ 77%]
+tests/test_safe_parser.py::test_forbidden_input_is_rejected[x +-INVALID_EXPRESSION] PASSED [ 78%]
+tests/test_safe_parser.py::test_forbidden_input_is_rejected[-INVALID_EXPRESSION] PASSED [ 78%]
+tests/test_safe_parser.py::test_forbidden_input_is_rejected[y9 + 1-INVALID_EXPRESSION] PASSED [ 79%]
+tests/test_safe_parser.py::test_length_limit_512 PASSED                  [ 80%]
+tests/test_safe_parser.py::test_depth_limit_40 PASSED                    [ 80%]
+tests/test_safe_parser.py::test_nested_operation_name_is_not_allowed_inside_expression PASSED [ 81%]
+tests/test_web_api.py::test_register_creates_account_t01 PASSED          [ 82%]
+tests/test_web_api.py::test_register_short_password_t02 PASSED           [ 83%]
+tests/test_web_api.py::test_register_duplicate_email_t03 PASSED          [ 83%]
+tests/test_web_api.py::test_login_wrong_password_does_not_reveal_field_t04 PASSED [ 84%]
+tests/test_web_api.py::test_login_sets_http_only_cookie_t05 PASSED       [ 85%]
+tests/test_web_api.py::test_solve_requires_authentication PASSED         [ 85%]
+tests/test_web_api.py::test_solve_requires_csrf_header PASSED            [ 86%]
+tests/test_web_api.py::test_solve_returns_result_t07 PASSED              [ 87%]
+tests/test_web_api.py::test_solve_invalid_expression_returns_400 PASSED  [ 88%]
+tests/test_web_api.py::test_validate_endpoint PASSED                     [ 88%]
+tests/test_web_api.py::test_capacity_exceeded_returns_503_with_retry_after PASSED [ 89%]
+tests/test_web_api.py::test_history_save_list_get_delete_and_duplicate PASSED [ 90%]
+tests/test_web_api.py::test_history_isolated_between_users PASSED        [ 90%]
+tests/test_web_api.py::test_logout_revokes_token PASSED                  [ 91%]
+tests/test_web_api.py::test_login_rate_limit_t19 PASSED                  [ 92%]
+tests/test_web_api.py::test_health_endpoint PASSED                       [ 92%]
+tests/test_web_api.py::test_pages_render PASSED                          [ 93%]
+tests/test_web_api.py::test_password_stored_as_bcrypt_hash PASSED        [ 94%]
+tests/test_web_api.py::test_production_work_factor_is_12 PASSED          [ 95%]
+tests/test_web_api.py::test_password_longer_than_72_bytes_is_rejected PASSED [ 95%]
+tests/test_web_api.py::test_rate_limit_is_per_account_not_per_shared_ip PASSED [ 96%]
+tests/test_web_api.py::test_proxy_fix_uses_forwarded_client_address PASSED [ 97%]
+tests/test_web_api.py::test_validate_returns_error_position_and_recommendation PASSED [ 97%]
+tests/test_web_api.py::test_simplex_via_web_api PASSED                   [ 98%]
+tests/test_web_api.py::test_critical_operations_are_logged PASSED        [ 99%]
+tests/test_web_api.py::test_solve_page_has_preview_and_recommendation_elements PASSED [100%]C:\Python314\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000002503C2C48B0>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+
+============================== warnings summary ===============================
+..\..\..\..\..\..\..\..\Roaming\Python\Python314\site-packages\anyio\pytest_plugin.py:14
+  <site-packages>\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+tests/test_web_api.py: 14 warnings
+  <site-packages>\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 18 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/test_web_api.py: 14 warnings
+  <site-packages>\jwt\api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 18 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.5-final-0 _______________
+
+Name                      Stmts   Miss  Cover   Missing
+-------------------------------------------------------
+compute\__init__.py           0      0   100%
+compute\app.py               77     12    84%   26, 33-34, 38-39, 63-64, 83, 87, 100-102
+compute\engine.py           261     43    84%   39-41, 60-62, 64, 66, 68, 72-76, 103, 106, 113, 164-165, 179-181, 185-187, 205, 207, 212-213, 224-225, 228, 233, 239, 245, 268-269, 276, 284-285, 319, 328, 347
+compute\errors.py            12      4    67%   20-23
+compute\latex_input.py      124     16    87%   32, 45-47, 51, 62, 66, 83-87, 101, 118-120
+compute\numeric.py          268     20    93%   58, 73, 82, 147-149, 154, 171, 177, 181, 191, 199, 252, 261-262, 312-316, 359
+compute\recommend.py         30      1    97%   29
+compute\safe_parser.py      147      6    96%   66, 99, 113, 118, 127, 169
+compute\worker.py            75     27    64%   62-73, 77-87, 103-107, 119
+web\app\__init__.py          81     14    83%   81, 86, 97, 105-106, 112-114, 133-136, 141-142
+web\app\api.py              186     18    90%   43, 75-76, 82, 88, 103-104, 152, 154, 156, 159, 161, 191, 228, 230-232, 251
+web\app\models.py            38      0   100%
+web\app\security.py          36      3    92%   27-28, 54
+web\app\task_manager.py      61     18    70%   28-31, 46-47, 56-60, 69-70, 84-88
+web\app\views.py             49     14    71%   28, 36, 52-57, 63-70
+-------------------------------------------------------
+TOTAL                      1445    196    86%
+====================== 142 passed, 29 warnings in 15.56s ======================
