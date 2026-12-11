@@ -1,0 +1,91 @@
+# Розгортання MathSolve однією командою: docker compose up -d --build
+# Схема: клієнт → Nginx (TLS, :443) → web (Flask) → Nginx (внутрішній upstream, :8081) → compute × N
+#        web → db (PostgreSQL 15) у внутрішній мережі data_net
+name: mathsolve
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+    depends_on:
+      compute:
+        condition: service_healthy
+    networks: [edge_net, app_net]
+    restart: always
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://mathsolve:${POSTGRES_PASSWORD}@db:5432/mathsolve
+      # Запити до обчислювача проходять через upstream Nginx, який балансує репліки compute
+      COMPUTE_URL: http://nginx:8081
+      COOKIE_SECURE: "1"
+      TRUSTED_PROXIES: "1"
+      MAX_PARALLEL_TASKS: "32"
+      LOG_FILE: /var/log/mathsolve/web.log
+    volumes:
+      - weblogs:/var/log/mathsolve
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [edge_net, app_net, data_net]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).status==200 else 1)"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+    restart: always
+
+  compute:
+    build:
+      context: .
+      dockerfile: compute/Dockerfile
+    # Горизонтальне масштабування без змін інших компонентів: docker compose up -d --scale compute=N
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 768M
+    networks: [app_net]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:5001/health', timeout=2).status==200 else 1)"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+    restart: always
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: mathsolve
+      POSTGRES_USER: mathsolve
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [data_net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mathsolve -d mathsolve"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: always
+
+networks:
+  edge_net: {}
+  app_net:
+    internal: true        # обчислювач не має виходу в Інтернет
+  data_net:
+    internal: true        # база даних доступна лише вебзастосунку
+
+volumes:
+  pgdata: {}
+  weblogs: {}
