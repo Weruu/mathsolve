@@ -1,0 +1,16 @@
+/* Стилі MathSolve: адаптивна верстка, фокус-стани для клавіатурної навігації (WCAG 2.2 AA). */
+body { background: #f7f8fa; }
+main.container { padding-bottom: 3rem; }
+code, pre, .font-monospace { font-size: 0.95em; }
+textarea.form-control { font-family: SFMono-Regular, Consolas, "Liberation Mono", monospace; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #0d6efd; outline-offset: 2px;
+}
+.mjx-chtml, mjx-container { max-width: 100%; overflow-x: auto; }
+@media (max-width: 575px) {
+  .table-responsive { font-size: 0.9rem; }
+}
+/* Підсвічування помилкової частини виразу */
+.expr-highlight { white-space: pre-wrap; word-break: break-all; background: #fff; border: 1px dashed #dc3545;
+  border-radius: .375rem; padding: .25rem .5rem; }
+mark.expr-error { background: #f8d7da; color: #842029; border-bottom: 2px solid #dc3545; padding: 0 1px; }

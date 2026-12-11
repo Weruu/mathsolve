@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MathSolve — історія обчислень</title>
+  <meta name="description" content="MathSolve — веб-сервіс для розв’язання символьних і числових математичних задач з покроковим розв’язанням і графіками.">
+  <link rel="icon" href="app/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app/static/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="app/static/css/style.css">
+  <script src="app/static/js/mathjax-config.js"></script>
+  <script defer src="app/static/vendor/mathjax/tex-svg.js"></script>
+  <script defer src="app/static/vendor/plotly/plotly.min.js"></script>
+  <script src="app/static-api.js"></script>
+  <script defer src="app/history-page.js"></script>
+</head>
+<body data-page="static-history" data-engine="off">
+<nav class="navbar navbar-expand-md navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">MathSolve</a>
+    <div class="navbar-nav me-auto">
+      <a class="nav-link" href="index.html">Розв’язання</a>
+      <a class="nav-link active" href="history.html">Історія</a>
+      <a class="nav-link" href="about.html">Про проєкт</a>
+    </div>
+    <div class="navbar-nav">
+      <a class="nav-link" href="https://github.com/Weruu/mathsolve">Код на GitHub</a>
+    </div>
+  </div>
+</nav>
+<main class="container">
+<div id="history-list">
+<h1 class="h4">Історія обчислень</h1>
+<p class="small text-muted">Збережені в цьому браузері обчислення, у зворотному хронологічному порядку.</p>
+<div class="table-responsive d-none" id="history-table">
+<table class="table table-sm align-middle">
+  <thead><tr><th>Дата</th><th>Вираз</th><th>Тип</th><th>Результат</th><th>Дії</th></tr></thead>
+  <tbody id="history-body"></tbody>
+</table>
+</div>
+<div class="alert alert-secondary d-none" id="history-empty">У вас ще немає збережених обчислень.</div>
+</div>
+<div class="d-none" id="history-detail">
+<div class="d-flex justify-content-between align-items-center">
+  <h1 class="h4 mb-0">Обчислення</h1>
+  <a class="btn btn-outline-secondary btn-sm" href="history.html">До історії</a>
+</div>
+<div class="card card-body mt-3">
+  <div class="small text-muted">Вираз</div>
+  <code class="fs-6" id="d-expr"></code>
+  <div class="small text-muted mt-3">Результат</div>
+  <div class="p-2 border rounded bg-white" id="detail-latex"></div>
+  <div class="small mt-2">Текстовий вигляд: <code id="d-text"></code></div>
+  <div id="d-steps-box" class="d-none"><h2 class="h6 mt-3">Покрокове розв’язання</h2><ol class="small" id="d-steps"></ol></div>
+  <div id="plot-box" class="mt-3"></div>
+  <div class="mt-3"><button class="btn btn-outline-danger btn-sm" id="delete-one" type="button">Видалити</button></div>
+</div>
+</div>
+<div class="alert alert-warning d-none" id="history-404"><h1 class="h5">Помилка 404</h1>Запис не знайдено. <a href="history.html">До історії</a></div>
+</main>
+<footer class="container small text-muted py-4">
+  Демонстраційна версія на GitHub Pages: обчислювальне ядро MathSolve (Python, SymPy) виконується у вашому браузері
+  через Pyodide, історія зберігається лише в цьому браузері. Повна версія з обліковими записами, PostgreSQL і
+  масштабуванням розгортається через Docker Compose — див. <a href="https://github.com/Weruu/mathsolve">репозиторій</a>.
+</footer>
+<script src="app/static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

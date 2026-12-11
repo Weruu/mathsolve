@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MathSolve — веб-сервіс для розв’язання математичних задач</title>
+<title>MathSolve — про проєкт</title>
 <meta name="description" content="Курсова робота КПІ, ІП-41: веб-сервіс MathSolve для символьних і числових математичних обчислень з покроковим розв’язанням і графіками.">
 <style>
   :root {
@@ -71,8 +71,9 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <strong>MathSolve</strong>
+    <strong><a href="index.html" style="color:inherit;text-decoration:none">MathSolve</a></strong>
     <nav>
+      <a href="index.html">Відкрити MathSolve</a>
       <a href="#features">Можливості</a>
       <a href="#screens">Інтерфейс</a>
       <a href="#architecture">Архітектура</a>
@@ -89,7 +90,8 @@
     <p class="lead">MathSolve розв’язує символьні та числові задачі просто в браузері: рівняння і системи, похідні, інтеграли, задачу Коші, пошук коренів і лінійне програмування. Кожен результат має покрокове пояснення та інтерактивний графік.</p>
     <p class="meta">Курсова робота · КПІ ім. Ігоря Сікорського, група ІП-41 · Софія Мальцева · Київ, 2026</p>
     <div class="btns">
-      <a class="btn primary" href="https://github.com/Weruu/mathsolve">Вихідний код на GitHub</a>
+      <a class="btn primary" href="index.html">Відкрити MathSolve</a>
+      <a class="btn ghost" href="https://github.com/Weruu/mathsolve">Вихідний код на GitHub</a>
       <a class="btn ghost" href="#docs">Документи курсової</a>
     </div>
     <div class="hero-shot">
@@ -166,7 +168,7 @@
   <section id="run">
     <div class="wrap">
       <h2>Запуск</h2>
-      <p class="sub">Потрібні Docker Engine 24+ і Docker Compose v2 (на Windows — Docker Desktop із WSL 2).</p>
+      <p class="sub">Спробувати сервіс можна одразу на <a href="index.html">цьому сайті</a>: браузерна версія виконує те саме Python-ядро обчислень (SymPy, NumPy) у вашому браузері через Pyodide, а історію зберігає локально. Повну версію з обліковими записами, PostgreSQL, nginx і масштабуванням запускають у Docker. Потрібні Docker Engine 24+ і Docker Compose v2 (на Windows — Docker Desktop із WSL 2).</p>
       <ol class="steps">
         <li>Отримати код:<pre>git clone https://github.com/Weruu/mathsolve.git
 cd mathsolve</pre></li>
